@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include "lexer.hpp"
 
 static bool tiene_extension_rms(const std::string& ruta) {
     const std::string sufijo = ".rms";
@@ -28,6 +29,20 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    std::cout << "Archivo valido listo para analisis lexico: " << archivo << "\n";
-    return 0;
+    AnalizadorLexico lexer;
+    lexer.analizar(entrada);
+
+    std::cout << "=== TOKENS ===\n";
+    for (const auto& t : lexer.tokens()) {
+        std::cout << "[Linea " << t.linea << "] Codigo " << t.codigo
+                  << " (" << t.categoria << "): " << t.lexema << "\n";
+    }
+
+    std::cout << "\n=== ERRORES LEXICOS ===\n";
+    for (const auto& e : lexer.errores()) {
+        std::cout << "[Linea " << e.linea << "] Error " << e.codigo
+                  << " - " << e.mensaje << " | Lexema: " << e.lexema << "\n";
+    }
+
+    return lexer.errores().empty() ? 0 : 2;
 }

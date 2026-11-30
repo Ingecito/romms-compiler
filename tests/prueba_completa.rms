@@ -1,0 +1,30 @@
+# Prueba general del analizador lexico de Romms
+class ProgramaPrincipal
+int entero_1 = 42;
+float real_1 = 3.14;
+float cientifico_1 = 1.25e+3;
+char letra = 'a';
+string saludo = "Hola Romms";
+
+declare i = 0;
+while i < 10 && i != 5 || !false do
+    i = i + 1;
+    If i >= 5 then
+        write(i, letra);
+    elseif i == 2 then
+        read(entero_1);
+    else
+        real_1 = real_1 * 2.0 - 1.0 / 2.0;
+    endif
+endwhile
+endclass
+
+# --- Casos para provocar errores lexicos (500-507) ---
+int VariableMayuscula = 1;
+float realMal = 12.;
+float expMal = 1.5e+;
+int andMal = 1 & 2;
+int orMal = 1 | 2;
+char charMal = 'ab;
+string strMal = "cadena sin cerrar
+@
