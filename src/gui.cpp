@@ -49,8 +49,8 @@ public:
         configurar_vista(txt_errores_, scroll_errores_, false);
 
         txt_sintaxis_->get_buffer()->set_text(
-            "Módulo sintáctico pendiente (entrega: 14 de diciembre).\n"
-            "Aquí se mostrarán los resultados de análisis sintáctico."
+            "Listo para análisis sintáctico.\n"
+            "Abre o escribe código *.rms y presiona Analizar."
         );
 
         grid_paneles_.set_row_homogeneous(true);
@@ -109,9 +109,10 @@ private:
         grid_paneles_.attach(*caja, col, fila, 1, 1);
     }
 
-    void on_limpiar() {
+   void on_limpiar() {
         txt_codigo_->get_buffer()->set_text("");
         txt_tokens_->get_buffer()->set_text("");
+        txt_sintaxis_->get_buffer()->set_text("");
         txt_errores_->get_buffer()->set_text("");
     }
 
@@ -215,13 +216,29 @@ private:
         }
         txt_tokens_->get_buffer()->set_text(out_tokens.str());
 
+        AnalizadorSintactico parser;
+        ResultadoSintactico res_sin = parser.analizar(lexer.tokens());
+
+        std::ostringstream out_sintaxis;
+        for (const auto& paso : res_sin.traza) {
+            out_sintaxis << paso << "\n";
+        }
+        out_sintaxis << "\nEstado sintáctico: "
+                     << (res_sin.aceptado ? "ACEPTADO" : "RECHAZADO") << "\n";
+        txt_sintaxis_->get_buffer()->set_text(out_sintaxis.str());
+
         std::ostringstream out_errores;
         for (const auto& e : lexer.errores()) {
             out_errores << "[Línea " << e.linea << "] Error " << e.codigo
                         << " - " << e.mensaje << " | Lexema: " << e.lexema << "\n";
         }
+        for (const auto& err : res_sin.errores) {
+            out_errores << "[Línea " << err.linea << "] Error " << err.codigo
+                        << " - " << err.mensaje << "\n";
+        }
         txt_errores_->get_buffer()->set_text(out_errores.str());
     }
+    
 };
 
 int main(int argc, char* argv[]) {
