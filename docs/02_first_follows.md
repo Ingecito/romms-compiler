@@ -1,0 +1,65 @@
+# Etapa 2 — Conjuntos First y Follows (Romms)
+
+- **Fecha de registro:** 2 de diciembre de 2026
+- **Proyecto:** Compilador Romms (`~/romms-compiler`)
+- **Base:** Producciones LL(1) `P1–P28` (`docs/01_producciones.md`)
+
+## 1. Conjuntos First
+- `First(<Programa>) = { class }`
+- `First(<CuerpoClase>) = { declare, id, If, while, do, read, write, ε }`
+- `First(<Declaraciones>) = { declare, ε }`
+- `First(<Declaracion>) = { declare }`
+- `First(<ListaIds>) = { id }`
+- `First(<ListaIdsPrima>) = { ,, ε }`
+- `First(<Tipo>) = { int, float, char, string }`
+- `First(<Sentencias>) = { id, If, while, do, read, write, ε }`
+- `First(<Sentencia>) = { id, If, while, do, read, write }`
+- `First(<Asignacion>) = { id }`
+- `First(<IfStmt>) = { If }`
+- `First(<ElseIfList>) = { elseif, ε }`
+- `First(<ElseOpt>) = { else, ε }`
+- `First(<WhileStmt>) = { while }`
+- `First(<DoStmt>) = { do }`
+- `First(<ReadStmt>) = { read }`
+- `First(<WriteStmt>) = { write }`
+- `First(<Condicion>) = { (, !, id, num_entero, num_real, num_cientifico, lit_char, lit_cadena }`
+- `First(<ExprLogica>) = First(<Condicion>)`
+- `First(<ExprLogicaPrima>) = { &&, ||, ε }`
+- `First(<ExprRel>) = First(<Condicion>)`
+- `First(<OpRelOpt>) = { ==, !=, <, <=, >, >=, ε }`
+- `First(<OpRel>) = { ==, !=, <, <=, >, >= }`
+- `First(<Expr>) = First(<Condicion>)`
+- `First(<ExprPrima>) = { +, -, ε }`
+- `First(<Termino>) = First(<Condicion>)`
+- `First(<TerminoPrima>) = { *, /, %, ε }`
+- `First(<Factor>) = First(<Condicion>)`
+
+## 2. Conjuntos Follows
+- `Follow(<Programa>) = { $ }`
+- `Follow(<CuerpoClase>) = { endclass }`
+- `Follow(<Declaraciones>) = { endclass, id, If, while, do, read, write }`
+- `Follow(<Declaracion>) = Follow(<Declaraciones>)`
+- `Follow(<ListaIds>) = { :, ) }`
+- `Follow(<ListaIdsPrima>) = { :, ) }`
+- `Follow(<Tipo>) = { ; }`
+- `Follow(<Sentencias>) = { endclass, id, If, elseif, else, endif, while, endwhile, do, enddo, read, write }`
+- `Follow(<Sentencia>) = Follow(<Sentencias>)`
+- `Follow(<Asignacion>) = Follow(<Sentencias>)`
+- `Follow(<IfStmt>) = Follow(<Sentencias>)`
+- `Follow(<ElseIfList>) = { else, endif }`
+- `Follow(<ElseOpt>) = { endif }`
+- `Follow(<WhileStmt>) = Follow(<Sentencias>)`
+- `Follow(<DoStmt>) = Follow(<Sentencias>)`
+- `Follow(<ReadStmt>) = Follow(<Sentencias>)`
+- `Follow(<WriteStmt>) = Follow(<Sentencias>)`
+- `Follow(<Condicion>) = { ) }`
+- `Follow(<ExprLogica>) = { ) }`
+- `Follow(<ExprLogicaPrima>) = { ) }`
+- `Follow(<ExprRel>) = { &&, ||, ) }`
+- `Follow(<OpRelOpt>) = { &&, ||, ) }`
+- `Follow(<OpRel>) = First(<Expr>)`
+- `Follow(<Expr>) = { ;, ), to, ==, !=, <, <=, >, >=, &&, || }`
+- `Follow(<ExprPrima>) = Follow(<Expr>)`
+- `Follow(<Termino>) = { +, - } U Follow(<Expr>)`
+- `Follow(<TerminoPrima>) = { +, - } U Follow(<Expr>)`
+- `Follow(<Factor>) = { *, /, %, +, - } U Follow(<Expr>)`
