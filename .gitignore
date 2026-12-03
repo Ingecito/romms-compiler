@@ -1,0 +1,7 @@
+*.o
+rommsc
+romms_gui
+rommsc
+romms_gui
+*.o
+.vscode/
