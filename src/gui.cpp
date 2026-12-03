@@ -1,4 +1,5 @@
 #include <gtkmm.h>
+#include "parser.hpp"
 #include <fstream>
 #include <sstream>
 #include <string>

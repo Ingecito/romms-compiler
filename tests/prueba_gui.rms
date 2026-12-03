@@ -1,0 +1,19 @@
+class prueba_interfaz
+declare total, contador : int ;
+declare promedio : float ;
+
+total = 0 ;
+contador = 1 ;
+
+while ( contador <= 5 )
+    total = total + contador ;
+    contador = contador + 1 ;
+endwhile
+
+If ( total > 10 )
+    promedio = total / 5 ;
+    write ( promedio ) ;
+else
+    write ( total ) ;
+endif
+endclass

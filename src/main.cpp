@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include "lexer.hpp"
+#include "parser.hpp"
 
 static bool tiene_extension_rms(const std::string& ruta) {
     const std::string sufijo = ".rms";
@@ -43,6 +44,24 @@ int main(int argc, char* argv[]) {
         std::cout << "[Linea " << e.linea << "] Error " << e.codigo
                   << " - " << e.mensaje << " | Lexema: " << e.lexema << "\n";
     }
+    
+    AnalizadorSintactico parser;
+    ResultadoSintactico resSin = parser.analizar(lexer.tokens());
+
+    std::cout << "\n=== ANALISIS SINTACTICO ===\n";
+    for (const auto& paso : resSin.traza) {
+        std::cout << paso << "\n";
+    }
+    std::cout << "Estado sintactico: "
+              << (resSin.aceptado ? "ACEPTADO" : "RECHAZADO") << "\n";
+    for (const auto& err : resSin.errores) {
+        std::cout << "[Linea " << err.linea << "] Error " << err.codigo
+                  << " - " << err.mensaje << "\n";
+    }
+
+    int codigoSalida = (lexer.errores().empty() && resSin.aceptado) ? 0 : 2;
+    return codigoSalida;
 
     return lexer.errores().empty() ? 0 : 2;
+
 }
